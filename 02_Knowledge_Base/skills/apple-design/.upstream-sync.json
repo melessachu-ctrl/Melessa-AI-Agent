@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/dickwu/apple-design-skill",
   "source_path": ".",
-  "commit": "ff4ebddf0488598723a82bfdce1afb04de0b1c44",
-  "commit_short": "ff4ebdd",
-  "commit_date": "2026-10-28T14:28:09Z",
-  "commit_message": "Merge pull request #7 from dickwu/chore/hig-refresh-2026-10-28",
-  "synced_at": "2026-11-01T07:34:20Z"
+  "commit": "ab027f02f51572fcf494cbc182dd26b888a1d2bd",
+  "commit_short": "ab027f0",
+  "commit_date": "2026-11-27T16:55:56Z",
+  "commit_message": "docs: add the MIT License",
+  "synced_at": "2026-12-01T17:24:58Z"
 }
