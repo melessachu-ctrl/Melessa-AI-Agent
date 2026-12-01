@@ -1,9 +1,9 @@
 {
   "repository": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
   "source_path": ".claude/skills/ui-ux-pro-max",
-  "commit": "3a13158ff1f32156cbe144108de48eda2ecaed9a",
-  "commit_short": "3a13158",
-  "commit_date": "2026-11-01T07:04:28Z",
-  "commit_message": "feat(nuxt-ui): add guidance for v4.12 (#551)",
-  "synced_at": "2026-11-01T07:06:59Z"
+  "commit": "b9f48bb1bfda323a5fc64a9f0fdcb9870183be88",
+  "commit_short": "b9f48bb",
+  "commit_date": "2026-12-01T13:09:23Z",
+  "commit_message": "docs: add Ukrainian README (#621)",
+  "synced_at": "2026-12-01T16:59:58Z"
 }
