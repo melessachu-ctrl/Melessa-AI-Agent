@@ -1,10 +1,10 @@
 {
   "repository": "https://github.com/coreyhaines31/marketingskills",
   "source_path": "skills/copywriting",
-  "commit": "88c79f6528a9347420e57ceb1fff9a60de651768",
-  "commit_short": "88c79f65",
-  "commit_date": "2026-10-30T23:28:36Z",
-  "commit_message": "chore: sync skills with marketplace.json, plugin.json, and README",
-  "synced_at": "2026-11-03T01:51:00Z",
+  "commit": "bec11c35bf42fea46e4f3af375a36437c15ad3c8",
+  "commit_short": "bec11c3",
+  "commit_date": "2026-12-01T17:22:11Z",
+  "commit_message": "Converly guide: update CLI setup steps and supported tools (#1093)",
+  "synced_at": "2026-12-01T17:38:23Z",
   "license": "MIT"
 }
