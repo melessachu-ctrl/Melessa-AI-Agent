@@ -97,7 +97,7 @@ bash sync/sync-marketingskills-upstream.sh .
 
 | Secret | 說明 |
 | --- | --- |
-| `UIUX_SKILLS_SYNC_TOKEN` | GitHub PAT，對 `melessachu-ctrl/UIUX-Skills` 有 Contents Read and write（下游 sync 必備） |
+| `ALL_GIT_REPO` | GitHub PAT，對 `melessachu-ctrl/UIUX-Skills` 有 Contents Read and write（下游 sync 必備） |
 | `SLACK_BOT_TOKEN` | （可選）GHA 簡易 DM |
 | `SLACK_DM_USER_ID` | （可選）Melessa 的 Slack user id（`U…`） |
 
@@ -109,7 +109,7 @@ bash sync/sync-marketingskills-upstream.sh .
 
 | Secret | 說明 |
 | --- | --- |
-| `UIUX_SKILLS_SYNC_TOKEN` | GitHub PAT，對 `melessachu-ctrl/UIUX-Skills` 有 Contents Read and write |
+| `ALL_GIT_REPO` | GitHub PAT，對 `melessachu-ctrl/UIUX-Skills` 有 Contents Read and write |
 
 建議使用 fine-grained token，僅授權 UIUX-Skills repo。
 
