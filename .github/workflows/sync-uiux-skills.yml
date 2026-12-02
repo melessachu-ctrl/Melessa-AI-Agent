@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: melessachu-ctrl/UIUX-Skills
-          token: ${{ secrets.UIUX_SKILLS_SYNC_TOKEN }}
+          token: ${{ secrets.ALL_GIT_REPO }}
           path: uiux-skills-out
           fetch-depth: 0
 
@@ -38,7 +38,7 @@ jobs:
       - name: Commit and push if changed
         working-directory: uiux-skills-out
         env:
-          GITHUB_TOKEN: ${{ secrets.UIUX_SKILLS_SYNC_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.ALL_GIT_REPO }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
