@@ -1,3 +1,4 @@
+# Checkout/push UIUX-Skills uses repository secret ALL_GIT_REPO.
 name: Sync UIUX-Skills
 
 on:
