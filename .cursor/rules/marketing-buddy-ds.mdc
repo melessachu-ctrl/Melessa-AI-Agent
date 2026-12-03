@@ -36,6 +36,21 @@ alwaysApply: true
 3. Material Symbols 優先選 **Rounded** 與 **Outline** style
 4. Icon **顏色必須**用返 DS 的 color tokens（唔好用 Iconify 預設色或隨意 hex）
 
+## Form 元件命名（AI／Assets 搜尋）
+
+Form Settings 頁用 `Form/…` 前綴。易混淆者：
+
+| 名稱 | 用途 |
+| --- | --- |
+| `Form/Select field` | 表單列內的下拉／選取欄（觸發器＋欄位殼） |
+| `Form/Dropdown menu` | 浮層選單：`With Checkbox=Off` 文字 option；`With Checkbox=On` multi-select checkbox 清單 |
+| `Form/Dropdown option` | Dropdown menu 文字列（Selected On／Off） |
+| `Form/Edit Popover` | 列操作選單（Edit／Preview／…／Delete） |
+| `Form/Platform` | Platform Section（All／Web／App） |
+| `Form/Multiple Input` | 可增刪設定列區塊（內可掛 Dropdown menu） |
+
+勿再建獨立「Settings section/Options」——checkbox 浮層一律用 `Form/Dropdown menu`（`With Checkbox=On`）。
+
 ## 必做流程（Figma）
 
 1. **先搜尋、再新建**：`search_design_system`／於 DS 檔盤點既有 token／元件；禁止未查庫前從零畫基礎輸入、按鈕、表單列

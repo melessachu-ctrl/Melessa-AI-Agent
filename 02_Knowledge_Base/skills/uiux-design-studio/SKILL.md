@@ -205,8 +205,9 @@ HKTVmall Screen Token Bind Gate — Checklist
 2. **Text**：一律綁 DS **text styles**；禁止裸 `fontSize`／系統字頂替。
 3. **Color**：一律綁 DS **color styles／tokens**（含文字色、icon 色）；禁止未對應 token 的手填 hex。
 4. **Icons**：優先 DS 內 icon；找不到 → [Material Symbols（Iconify）](https://icon-sets.iconify.design/material-symbols/)，優先 **Rounded** + **Outline**；顏色仍用 DS color tokens。
-5. **Routing 後、角色產出前**：遵守使用者規則 `marketing-buddy-ds`；Figma 寫入前讀 `figma-use`；多區塊對齊讀 `apply-design-system`；建／改 DS 元件另過「DS Component Write Gate」。
-6. **Director Final Pack**：附錄須含 **DS 採用聲明**（名稱、fileKey、主要 text style／color token 或盤點阻塞）。
+5. **Routing 後、角色產出前**：遵守使用者規則 `marketing-buddy-ds`（含 **Form 元件命名**表：`Select field` vs `Dropdown menu` 等）；Figma 寫入前讀 `figma-use`；多區塊對齊讀 `apply-design-system`；建／改 DS 元件另過「DS Component Write Gate」。
+6. **Form 浮層**：multi-select checkbox 清單用 `Form/Dropdown menu`（`With Checkbox=On`）；勿再建／引用已刪嘅 Settings section/Options。
+7. **Director Final Pack**：附錄須含 **DS 採用聲明**（名稱、fileKey、主要 text style／color token 或盤點阻塞）。
 
 > 跨專案規則：優先讀 `rules/marketing-buddy-ds.md`；找不到再讀同名 `.mdc`（`rules/` 或 Melessa `sync/cursor-rules/`）；Cursor 已安裝則等同使用者規則 `marketing-buddy-ds`。皆無則以本節為準，勿阻塞。
 
