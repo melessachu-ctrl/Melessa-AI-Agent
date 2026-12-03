@@ -36,6 +36,29 @@ alwaysApply: true
 3. Material Symbols 優先選 **Rounded** 與 **Outline** style
 4. Icon **顏色必須**用返 DS 的 color tokens（唔好用 Iconify 預設色或隨意 hex）
 
+## Settings → Form Settings components（必做）
+
+做 **settings／form／admin 設定畫面**（含改現有 settings、加欄位、加 section）時：
+
+- **必須**使用 Marketing Buddy DS **Form Settings** 頁嘅 `Form/…` components（Title、Input、Select field、Dropdown menu、Toggle、Radio、Upload、Platform、Multiple Input 等）
+- **禁止**從零畫同等輸入列／選單／upload／section 殼；DS 冇先標「待新增」，再提案補 DS
+- 組合 settings 區塊時優先 instance 現有 `Form/*`，唔好 detach 後當一次性 frame 用
+
+## 新 Page → Copy example 再改（必做）
+
+開 **新 page**（新 table 頁、新 setting 頁、新 dashboard／list 殼）時：
+
+1. **先 duplicate／copy** DS 內官方 example，再改內容與結構  
+2. **禁止**由空白 frame 從零砌整頁 chrome（Header／Side menu／Footer／Heading 等）
+
+| 用途 | Example 名稱 | `nodeId` |
+| --- | --- | --- |
+| 新 table／list／dashboard 殼 | `Dashboard (can copy to use)` | `5248:2377` |
+| 新 setting 頁殼 | `Settings (can copy to use)` | `5248:13371` |
+
+- Figma：https://www.figma.com/design/dR3ATshJMDaGHOG0Y3R6Ew/Marketing-Buddy---Design-System?node-id=5248-2377 （Dashboard example；Settings example 為 `5248-13371`）
+- Copy 後再用上方 **Form Settings** components 填內容；table 相關用 DS Tables／Dashboard 既有元件
+
 ## Form 元件命名（AI／Assets 搜尋）
 
 Form Settings 頁用 `Form/…` 前綴。易混淆者：
@@ -54,6 +77,8 @@ Form Settings 頁用 `Form/…` 前綴。易混淆者：
 ## 必做流程（Figma）
 
 1. **先搜尋、再新建**：`search_design_system`／於 DS 檔盤點既有 token／元件；禁止未查庫前從零畫基礎輸入、按鈕、表單列
-2. **library-first**：以 DS 元件組合為主；缺口才提案新增並標註為 DS 變更
-3. 寫入前讀 `figma-use`；多區塊對齊讀 `apply-design-system`；建／改 DS 元件另過 `uiux-design-studio`「DS Component Write Gate」
-4. Final Pack／交付須列出採用的 DS 名稱、`fileKey`、主要 text style／color token（未知則標待盤點）
+2. **新 page**：先 copy `Dashboard (can copy to use)` 或 `Settings (can copy to use)`，再改（見上節）
+3. **Settings 內容**：用 Form Settings 頁 `Form/…` components 組合（見上節）
+4. **library-first**：以 DS 元件組合為主；缺口才提案新增並標註為 DS 變更
+5. 寫入前讀 `figma-use`；多區塊對齊讀 `apply-design-system`；建／改 DS 元件另過 `uiux-design-studio`「DS Component Write Gate」
+6. Final Pack／交付須列出採用的 DS 名稱、`fileKey`、主要 text style／color token（未知則標待盤點）；新 page 須註明所 copy 嘅 example `nodeId`
