@@ -21,9 +21,7 @@
     "fix-design-system-finding",
     "hktvmall-design-system",
     "hktvmall-vibe-prototype",
-    "standardized-technical-prd",
-    "test-case-preparation",
-    "user-story-journey-mapper"
+    "hktvmall-pm-spec"
   ],
   "rules_source": "sync/cursor-rules",
   "rules": [
