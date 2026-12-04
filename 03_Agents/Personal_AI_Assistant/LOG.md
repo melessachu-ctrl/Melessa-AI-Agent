@@ -1,5 +1,11 @@
 # LOG｜Sasa
 
+## 2026-12
+
+| 日期 | 任務 | 成果 | 備註 |
+|---|---|---|---|
+| 2026-12-04 | 重裝 `test-case-preparation` | 自刪除前版本還原 v1.1.0；symlink＋user store；Sasa 路由 #19；不進 UIUX-Skills | 見 session `2026-12-04_test-case-preparation-reinstall` |
+
 ## 2026-11
 
 | 日期 | 任務 | 成果 | 備註 |

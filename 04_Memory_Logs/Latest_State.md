@@ -1,10 +1,11 @@
 # Latest State
 
-> 最後更新：2026-12-03
+> 最後更新：2026-12-04
 
 ## 最近完成
 
-- **2026-12-03**：寫 spec／PRD／開 Confluence 用 **`hktvmall-pm-spec`**。已移除 `standardized-technical-prd`、`test-case-preparation`、`user-story-journey-mapper`（QA 自己有測試 skill）。Manifest 改為 19 個 skills，含 `hktvmall-pm-spec`。Plugin 副本同步為 **0.7.15**
+- **2026-12-04**：重裝 **`test-case-preparation`**（v1.1.0）入 Melessa 真源＋Sasa 路由；symlink／Cloud user store 已接。**不**進 UIUX-Skills manifest。`standardized-technical-prd`／`user-story-journey-mapper` 仍未重裝
+- **2026-12-03**：寫 spec／PRD／開 Confluence 用 **`hktvmall-pm-spec`**。當日曾移除 `standardized-technical-prd`、`test-case-preparation`、`user-story-journey-mapper`（QA 自己有測試 skill）。Manifest 改為 19 個 skills，含 `hktvmall-pm-spec`。Plugin 副本同步為 **0.7.15**
 - **2026-11-18～19**：Subscription（套票）MMS／CSIS 子 spec 0.2；parent／child 加 TOC。`standardized-technical-prd` **v3.1.0** 每次 publish 必加 Confluence TOC（§3.1）。Plugin **0.7.11**（`4aa5651`）
 - **2026-11-17**：**`pm-skills`** 取代 `hktvmall-pm`。真源是 `standardized-technical-prd`、`test-case-preparation`、`user-story-journey-mapper`，並進 UIUX-Skills。Plugin 附同一份。Jira 只在 spec 已齊且對方要求時開
 - **2026-11-16**：HKTVmall Figma **元件化決策** — 重覆且 DS 無整塊 component → 本檔 **local component**（組合殼，內嵌 DS Button／Badge 等）；整頁多 state → **整頁 component＋section slot**；不走 DS Write Gate，仍過 Screen Token Bind。真源：`hktvmall-figma-design-system`、`uiux-design-studio`、`apply-design-system`

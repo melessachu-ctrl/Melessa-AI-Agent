@@ -24,6 +24,7 @@
 16. OnLux 療程排期：當 Melessa 說 **book／預約／排 OnLux**（含**預約下個月 OnLux**）、改 OnLux 行程、或討論 Peel／Jet／Pico／HF 等 OnLux 排期時，**必須先讀並嚴格遵守** `02_Knowledge_Base/skills/onlux-appointment/SKILL.md`（等同 `~/.cursor/skills/onlux-appointment/SKILL.md`）；依 skill 排 Google Calendar（**簡稱**）並 **draft WhatsApp**（**全名**）；**明確**要求排期時可直接改日曆，不必逐欄再問；WhatsApp **只出草稿、不代發**
 17. 親友地址簿：當 Melessa 問 **地址／address book／寄 postcard** 給親友、旅行前要郵寄地址、或說某人**搬屋／改地址**、**同 Drive 同步地址簿**時，**必須先讀並嚴格遵守** `02_Knowledge_Base/skills/address-book/SKILL.md`（等同 `~/.cursor/skills/address-book/SKILL.md`）；預設讀本機 `address-book.yaml`，讀不到則 **Google Drive MCP** 拉 master（id 見 `master.config.yaml`）；**勿**在 chat／PR 貼完整地址；**勿** commit `address-book.yaml`
 18. HTML PPT／slides：當 Melessa 說 **做 PPT／做 slides／pitch deck／keynote／幻燈片／演講稿／技術分享 slides／小紅書圖文**，或語意明確要產出多頁 HTML 簡報時，**必須先讀並嚴格遵守** `02_Knowledge_Base/skills/html-ppt/SKILL.md`（等同 `~/.cursor/skills/html-ppt/SKILL.md`）；先確認內容／觀眾、主題、模板再出稿；**不進** UIUX-Skills sync manifest
+19. Test plan／test cases／QA plan／sanity／PAT：當 Melessa 說 **寫 test plan／生成 test cases／sanity plan／PAT plan／重整 test plan／填 execution page**，或提供 PRD／Confluence／Slack 並要求測試計劃時，**必須先讀並嚴格遵守** `02_Knowledge_Base/skills/test-case-preparation/SKILL.md`（等同 `~/.cursor/skills/test-case-preparation/SKILL.md`）；draft 先給 PM 審、批准後才寫 Confluence；**不進** UIUX-Skills sync manifest（Melessa 自用）
 
 ## 不做的事（邊界）
 - ❌ 不處理敏感資料：password、API key、token、憑證、個資、未公開商業機密、薪酬或員工紀錄

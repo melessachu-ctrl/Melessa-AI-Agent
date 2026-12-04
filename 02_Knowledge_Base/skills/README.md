@@ -47,6 +47,7 @@ bash setup-symlinks.sh
 ## Melessa 自用（不進 UIUX-Skills）
 
 - **`html-ppt`**：HTML 簡報（主題／布局／動效／演講者模式）；上游 [lewislulu/html-ppt-skill](https://github.com/lewislulu/html-ppt-skill)；見 `.upstream-sync.json`；**不**加入 `sync/uiux-skills-manifest.json`
+- **`test-case-preparation`**：由 PRD 產出可執行 test plan（master + journey child pages）；2026-12-03 曾因 QA 自有測試 skill 自 UIUX-Skills 移除；2026-12-04 重裝回 Melessa 自用，**不**加入 manifest
 
 ## 不放在這裡
 
