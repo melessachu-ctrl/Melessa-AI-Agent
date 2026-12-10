@@ -59,10 +59,7 @@ Target Build Date: {Mon D, YYYY}
 
 Total estimated development time: {sentence}
 
-Breakdown:
-
-Team | Details | Estimated Mandays
-{Team} | {one line of what that team covers} | {number or Unknown}
+- Breakdown:
 
 Best Regards,
 Melessa Chu
@@ -72,6 +69,21 @@ Hong Kong Technology Venture Company Limited
 
 Details 欄每隊一句，對應該隊在這次範圍裡做的事。不要發明 Melessa 的電郵、電話或其他人的地址。
 
+## 人日表（給她複製進 Apple Mail）
+
+正文裡的 Breakdown 不要用直排文字，也不要用 markdown pipe。Apple Mail 沒有插入表格，貼純文字不會變成表。
+
+在回覆裡、電郵正文之外，另出一張 HTML table，直接寫在訊息裡，不要包 code block。她選中這張表複製，再貼進電郵，就會是表格。
+
+欄位固定：Team、Details、Estimated Mandays。列用她這次給的隊伍。數字用她給的；Unknown 就寫 Unknown。
+
+```html
+<table border="1" cellpadding="6" cellspacing="0">
+  <tr><th>Team</th><th>Details</th><th>Estimated Mandays</th></tr>
+  <tr><td>{Team}</td><td>{one line}</td><td>{number or Unknown}</td></tr>
+</table>
+```
+
 ## 回覆她
 
-用繁體中文包住英文電郵，列出 Subject、To、Cc（沒有就寫沒有）、Body。說明電郵尚未寄出。仍缺的必填項分開標出。
+用繁體中文包住英文電郵，列出 Subject、To、Cc（沒有就寫沒有）、Body。人日表用上面的 HTML table 另放一段，方便她複製。說明電郵尚未寄出。仍缺的必填項分開標出。
