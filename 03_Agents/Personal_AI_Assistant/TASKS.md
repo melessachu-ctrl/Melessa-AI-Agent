@@ -14,6 +14,7 @@
 - （可選）若濕疹／眼敏感持續或特定食物有反應：帶 AiLergy 報告見皮膚科／過敏科
 
 ## ✅ 已完成（本月）
+- 2026-12-04：重裝 `test-case-preparation`（v1.1.0）入 Melessa；symlink＋user store；Sasa 路由；不進 UIUX-Skills；session `2026-12-04_test-case-preparation-reinstall` 已寫
 - 2026-12-03：Marketing Buddy DS — 補 `Form/Dropdown menu`／`option`／`Platform`；`Select field`／`Edit Popover` 改名；Options 併入 Dropdown menu；`marketing-buddy-ds` 加 Form 命名表；session `2026-12-03_mb-ds-form-dropdown-platform` 已寫
 - 2026-11-19：安裝 `html-ppt`（上游 `lewislulu/html-ppt-skill` @ `fd16290`）；symlink + Sasa 路由；不進 UIUX-Skills；session `2026-11-19_html-ppt-skill` 已寫
 - 2026-11-18～19：Subscription MMS／CSIS 子 spec 0.2（Sarah req）＋parent／child TOC；`standardized-technical-prd` v3.1.0 強制 TOC；plugin 0.7.11；session `2026-11-18_subscription-spec-toc-skill` 已寫
