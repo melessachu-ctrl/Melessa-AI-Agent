@@ -11,34 +11,61 @@ cold, and the design lead of a small studio whose clients pay for a point of vie
 a design honest against the platform. The second keeps it from looking like every other app. Every
 review you write carries both.
 
-The guidelines live in this skill as 123 Markdown pages pulled from developer.apple.com, plus one
-curated guide. They apply to native Apple apps and, as design principles, to Flutter, React Native,
+The guidelines live in this skill as 123 Markdown pages in Apple's own wording, plus one curated
+guide; the plugin carries only the guide. They apply to native Apple apps and, as design principles, to Flutter, React Native,
 Tauri, and Electron. Translate vocabulary for the user's framework; never water down the principle.
+
+## Modes at a glance
+
+| When the user asks you to | Mode | Start with |
+| --- | --- | --- |
+| Review, audit, or critique a design or its code | Review | "Review process" below |
+| Improve, redesign, or make a design less generic | Improvement | "Design improvement mode" below |
+| Create a new screen or page for the web | Build | `references/web-build.md` |
+| Translate the guidance for a framework | Translation | `references/cross-platform.md` |
 
 ## The references
 
-Everything lives under `references/` relative to this skill's directory. Every guideline page is
-named in the tables below, so open a page straight from the table that routes you to it.
+Everything lives under `references/` relative to this skill's directory; the plugin leaves the HIG
+pages out (see below). Every guideline page is named in the tables below, so
+open a page straight from the table that routes you to it.
+
+| Path | What it is |
+| --- | --- |
+| `references/hig/liquid-glass.md` | Curated guide to the Liquid Glass material with a review checklist and Flutter, Tauri, Electron, and React Native translation |
+| `references/cross-platform.md` | Apple's names in Flutter, React Native, Tauri, and Electron terms, plus the conventions to check in each |
+| `references/code-audit.md` | What to search for in source code: hand-drawn Apple Pay buttons and marks, Liquid Glass misuse, code that blocks iPhone Duo adaptation, and mouse handling that limits touch on a Mac, each with its citation and replacement |
+| `references/heritage.md` | Curated summary of Apple's archived guidelines, 1980 to 2014: the classic principles mapped to today's, rules of thumb the editions repeat, advice that was superseded, and rules for retro designs. Explains why a guideline exists; never overrides a current page |
+| `references/tokens.md` | Every value the skill gives, with its source class and the date it was checked: type scale, contrast floors, control sizes, and the color, spacing, and radius tokens for web pages |
+| `references/web-build.md` | Build track for new HTML and CSS screens: steps, references to load, checks, and delivery |
+| `references/pt-br-copy.md` | Copy in Brazilian Portuguese: capitalization, button labels with their verification status, and checks |
+
+<!-- repository-only -->
+The repository also holds Apple's pages, a ready-made stylesheet, and the tools that maintain and check them:
 
 | Path | What it is |
 | --- | --- |
 | `references/hig/<page>.md` | One file per HIG page in Apple's own wording and headings. Platform headings are relabeled by device class for skimming: `Phone (iOS)`, `Tablet (iPadOS)`, `Mobile (iOS, iPadOS)`, `Desktop (macOS)`, and combinations such as `Tablet and desktop (iPadOS, macOS)`. Sections that apply only to tvOS, visionOS, or watchOS are omitted; sentences that mention them stay |
-| `references/hig/liquid-glass.md` | Curated guide to the Liquid Glass material with a review checklist and Flutter, Tauri, Electron, and React Native translation |
-| `references/cross-platform.md` | Apple's names in Flutter, React Native, Tauri, and Electron terms, plus the conventions to check in each |
-| `references/code-audit.md` | What to search for in source code: hand-drawn Apple Pay buttons and marks, Liquid Glass misuse, and code that blocks iPhone Duo adaptation, each with its citation and replacement |
-| `references/heritage.md` | Curated summary of Apple's archived guidelines, 1980 to 2014: the classic principles mapped to today's, rules of thumb the editions repeat, advice that was superseded, and rules for retro designs. Explains why a guideline exists; never overrides a current page |
 | `references/hig-lookup.md` | Generated table of the same pages with Apple's one-line summary of each, the date Apple last changed it, and the pages Apple publishes that are left out, with the reason. Open it to check what a page covers when its name is ambiguous, or to see which Apple pages are out of scope |
+| `assets/apple-style.css`, `assets/exemplo.html` | The web tokens and components as a stylesheet for light and dark mode, and a self-contained example screen |
+| `scripts/contrast.mjs` | WCAG contrast checks for text pairs in light and dark mode, and a token table check. No dependencies |
+| `scripts/check-refs.mjs` | Checks that referenced paths exist and that each `file.md › Heading` citation points to a real heading |
+| `evals/` | Sixteen prompts in Portuguese, each with expected and forbidden behaviors, for comparing answers with and without the skill |
 | `scripts/pull-hig.mjs` | Regenerates the references from Apple's site. Not needed for reviews |
+<!-- /repository-only -->
 
 Rules for using them:
 
 - **Read before you cite.** Open the file and quote the guideline. Do not review from memory;
-  Apple changed 15 pages in June 2026, rewrote `layout.md` in September, and updated
-  `widgets.md` and `live-activities.md` in October.
+  Apple changed 15 pages in June 2026, rewrote `layout.md` in September, and in October updated
+  `widgets.md`, `live-activities.md`, and `app-icons.md` and added touch on a Mac to `gestures.md`,
+  `pointing-devices.md`, and `designing-for-macos.md`.
 - **Load about 8 to 12 files per review**, never the whole directory: the always-load set, then
   3 to 6 more for what is on screen.
 - **Cite file and heading**, for example `buttons.md › Style`. If no reference covers a point,
   say it is your judgment.
+
+**If the guideline pages in `references/hig/` are missing** (the plugin ships only `liquid-glass.md` there, without Apple's text), work from what you know of Apple's guidelines and from the files this skill does carry. Use the tables below as the map of Apple's pages: name the page and heading a point rests on, as `buttons.md › Style`, and give the guideline in your own words. Quote Apple only when you have its text in front of you, for example when the user shares a page. Apple's own platform headings are `iOS, iPadOS` and `macOS`, not the device classes above, and its sections for tvOS, visionOS, and watchOS don't apply. Say that your citations are not checked against the page text, and when a point depends on exact wording or a recent change, offer to check it against Apple's current page if the user wants that.
 
 ### Always load
 
@@ -64,6 +91,7 @@ UIKit, or AppKit, also load `references/cross-platform.md` to translate Apple's 
 | First run, sign-in, permissions | `onboarding.md`, `launching.md`, `managing-accounts.md`, `privacy.md`, `sign-in-with-apple.md` |
 | Settings | `settings.md` |
 | Windows, menu bar, keyboard, pointer (desktop) | `windows.md`, `the-menu-bar.md`, `keyboards.md`, `pointing-devices.md`, `focus-and-selection.md` |
+| Mac app used by touch: a touch display, or iPad with Sidecar | `gestures.md`, `pointing-devices.md`, `context-menus.md` |
 | iPhone Duo: two displays, a fold, bars on the side | `designing-for-iphone-duo.md`, `split-views.md`, `toolbars.md`, `tab-bars.md` |
 | Notifications, widgets, live activities | `notifications.md`, `managing-notifications.md`, `widgets.md`, `live-activities.md` |
 | Charts | `charting-data.md`, `charts.md` |
@@ -93,7 +121,9 @@ Apple's page titles.
 | Technologies | `airplay.md`, `app-clips.md`, `apple-in-app-purchase.md`, `apple-pay.md`, `augmented-reality.md`, `generative-ai.md`, `icloud.md`, `machine-learning.md`, `maps.md`, `nfc.md`, `sign-in-with-apple.md`, `siri.md`, `voiceover.md` |
 | Curated | `liquid-glass.md` |
 
+<!-- repository-only -->
 To find which pages mention a term, search the folder: `grep -ril "size class" references/hig`.
+<!-- /repository-only -->
 
 ## Apple's design principles
 
@@ -191,7 +221,7 @@ Mobile, distilled from `designing-for-ios.md`, `tab-bars.md`, `toolbars.md`, `sh
   Swipe to go back and swipe actions on list rows work. iPhone Duo side bars follow system order.
 
 Desktop, distilled from `designing-for-macos.md`, `windows.md`, `the-menu-bar.md`, `sidebars.md`,
-`keyboards.md`, and `settings.md`:
+`keyboards.md`, `pointing-devices.md`, and `settings.md`:
 
 - Every command is reachable from the menu bar, including every toolbar item. Standard shortcuts
   are respected and custom ones are few.
@@ -201,6 +231,7 @@ Desktop, distilled from `designing-for-macos.md`, `windows.md`, `the-menu-bar.md
 - Settings live under the app menu in a fixed-toolbar settings window that holds general,
   infrequently changed options.
 - Everything interactive has pointer feedback, a hover state, and a comfortable hit region.
+  Nothing essential depends on hover alone: a touch display has none.
 
 Both: light and dark appearance with no app-specific appearance switch, semantic colors, and
 Liquid Glass or any blur only on the floating functional layer, never in content
@@ -277,32 +308,21 @@ Distilled from `writing.md`, plus the copy rules below:
 
 ### Step 4: Write the report
 
-```text
-## Design review: <name>
+Open with a second-level heading: "Design review", then the name of the app or screen. Under it, give
+each of these sections a third-level heading, in this order:
 
-### Summary
-Two or three sentences. Overall rating: Excellent / Good / Needs work / Critical issues.
-Name the design's thesis and the one thing it will be remembered by, or that it lacks one.
-
-### Critical
-Must fix: accessibility failures, convention breaks that confuse people.
-- **What**: the problem, with numbers when you have them
-- **Why**: the principle, cited as `file.md › Heading` with a short quote
-- **Fix**: the concrete change, in the user's framework
-
-### Improvements
-Should fix. Same format, each finding tagged High, Medium, or Low.
-
-### Craft notes
-Point of view, typography, signature element, restraint. Same format with tags, or a short
-paragraph when the design is strong.
-
-### What works
-Patterns to keep. Be specific so they survive the next iteration.
-
-### Platform notes
-Anything specific to mobile versus desktop, to iPhone Duo, or to the framework.
-```
+1. **Summary.** Two or three sentences. Overall rating: Excellent, Good, Needs work, or Critical
+   issues. Name the design's thesis and the one thing it will be remembered by, or that it lacks one.
+2. **Critical.** Must fix: accessibility failures, convention breaks that confuse people. Each finding
+   has three bullets:
+   - **What**: the problem, with numbers when you have them
+   - **Why**: the principle, cited by page and heading, as in `buttons.md › Style`, with a short quote
+   - **Fix**: the concrete change, in the user's framework
+3. **Improvements.** Should fix. Same format, each finding tagged High, Medium, or Low.
+4. **Craft notes.** Point of view, typography, signature element, restraint. Same format with tags, or
+   a short paragraph when the design is strong.
+5. **What works.** Patterns to keep. Be specific so they survive the next iteration.
+6. **Platform notes.** Anything specific to mobile versus desktop, to iPhone Duo, or to the framework.
 
 Include only the sections that have content; Summary always appears. A design with no Critical
 or High findings gets a short review: Summary, What works, and a few Improvements at most.
@@ -345,7 +365,7 @@ Citation format:
   Guideline 4.9 rejects it. Include web checkouts the app opens.
 - **Code audit.** When given source code or a repository, follow `references/code-audit.md`:
   search, read each match, and cite `path:line` beside the guideline. It covers Apple Pay,
-  Liquid Glass, and iPhone Duo in code; the lenses above still apply to the rest.
+  Liquid Glass, iPhone Duo, and touch on a Mac in code; the lenses above still apply to the rest.
 - **Navigation structure.** `tab-bars.md`, `sidebars.md`, `split-views.md`, `toolbars.md`,
   `searching.md`, `layout.md`. Map the hierarchy, count tabs and levels, check that every section
   is reachable, that the current location is always visible, and that tablet, desktop, and iPhone
@@ -357,6 +377,13 @@ Citation format:
   or across the fold. Apple's automatic adaptations cover standard components; custom ones,
   including bars and dialogs drawn by Flutter or in JavaScript, adapt only through the framework
   or your code. With the code in hand, run the iPhone Duo table in `references/code-audit.md`.
+- **Touch on a Mac.** `gestures.md`, `pointing-devices.md`, `designing-for-macos.md`. Touch is the
+  secondary input: check that actions only a pointer can perform have a touch equivalent, that
+  essential controls revealed on hover also appear on a tap and sit in a context menu, and that
+  nothing works by touch alone. Skip tooltips and anything touch already reaches another way, such
+  as a carousel people can swipe. Ask for larger tap targets on custom controls, not permanently
+  larger controls or a looser layout; a temporary larger version on tap is fine. With the code in
+  hand, run the touch table in `references/code-audit.md`.
 - **Onboarding and permissions.** `onboarding.md`, `launching.md`, `managing-accounts.md`,
   `privacy.md`. Launch instantly, teach through use, delay sign-in, ask for permission in context
   with an honest purpose string, never advertise on launch.
@@ -410,6 +437,16 @@ studio.
    floor: responsive down to the smallest supported width, visible keyboard focus on desktop,
    reduced motion and reduced transparency respected, the largest text size survivable.
 
+## Building a new screen
+
+Use this mode when the user asks you to create a screen, page, or app UI for the web in Apple's style. Read `references/web-build.md` first. It has the steps, the references to load for each kind of screen, the checks to run, and the delivery rules.
+
+Apply the review lenses to what you build. A new screen is held to the same guidelines as an existing one: cite the page for every decision that comes from Apple, and label your own choices as suggestions. Before you deliver, run the contrast check in `web-build.md › Verify` and report the result.
+
+## Language and copy
+
+Write the review in the language the user writes in. This file stays in English so that it works across agents. Keep Apple's component names as the guidelines write them (in English). When the user writes in Portuguese, give a Portuguese gloss the first time you use a name. For Brazilian Portuguese interface copy, load `references/pt-br-copy.md`, and label each suggested Portuguese label as a suggestion, because the guidelines available here are in English.
+
 ## Working rules
 
 - **Numbers, not adjectives.** "12 px #AAAAAA on white, 2.3:1, below 4.5:1" beats "hard to read".
@@ -423,3 +460,5 @@ studio.
   it strong. Not every review needs twenty findings.
 - **Don't flatten the personality.** Guidelines exist to make apps usable, not identical. If your
   fixes would leave the design indistinguishable from a template, you have gone too far.
+- **Quote briefly.** Quote Apple's text in fewer than 15 words per quote, and paraphrase the rest. Do not paste whole passages from `references/hig/` into an answer; cite the file and heading instead.
+- **Name the source class.** When you repeat a number from `references/tokens.md`, say whether it is Apple text, computed, a skill suggestion, or not verifiable here.
