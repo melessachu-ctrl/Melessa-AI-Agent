@@ -1,10 +1,10 @@
 {
   "repository": "https://github.com/coreyhaines31/marketingskills",
   "source_path": "skills/copy-editing",
-  "commit": "bec11c35bf42fea46e4f3af375a36437c15ad3c8",
-  "commit_short": "bec11c3",
-  "commit_date": "2026-12-01T17:22:11Z",
-  "commit_message": "Converly guide: update CLI setup steps and supported tools (#1093)",
-  "synced_at": "2026-12-01T17:38:23Z",
+  "commit": "47035bbd89c1b472dc54c011189d234d68e9c234",
+  "commit_short": "47035bb",
+  "commit_date": "2026-12-29T08:53:24Z",
+  "commit_message": "Merge pull request #1310 from coreyhaines31/fix/community-batch-2.14.66",
+  "synced_at": "2026-12-30T09:19:27Z",
   "license": "MIT"
 }
