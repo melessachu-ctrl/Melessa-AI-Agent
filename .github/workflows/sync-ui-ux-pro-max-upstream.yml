@@ -3,9 +3,12 @@ name: Sync ui-ux-pro-max upstream
 # Monthly check against nextlevelbuilder/ui-ux-pro-max-skill.
 # If Melessa is behind, overwrite the skill, commit + push main.
 # Existing "Sync UIUX-Skills" workflow then updates the downstream repo.
+# Schedule is best-effort and may start hours late. The earliest monthly
+# Cursor Automation dispatches this workflow when the Hong Kong month
+# has no successful run yet, and waits for the downstream run.
 on:
   schedule:
-    # 09:00 HKT on the 1st of each month ≈ 01:00 UTC
+    # 09:00 HKT on the 1st of each month ≈ 01:00 UTC. Late backup only.
     - cron: "0 1 1 * *"
   workflow_dispatch:
 
@@ -14,8 +17,13 @@ permissions:
   actions: write
 
 concurrency:
-  group: sync-ui-ux-pro-max-upstream
+  # Shared with the other monthly upstream syncs so a late schedule
+  # waits instead of pushing main at the same time.
+  group: melessa-upstream-sync
   cancel-in-progress: false
+  # Default queue keeps only one pending run and cancels the rest.
+  # The three monthly syncs can be waiting together, so keep the queue.
+  queue: max
 
 jobs:
   sync:
