@@ -4,10 +4,12 @@ name: Sync apple-design upstream
 # If Melessa is behind, overwrite the skill, narrow its description, commit + push main.
 # Then dispatch Sync UIUX-Skills so designers receive the same files.
 # GITHUB_TOKEN pushes do not re-trigger workflows, so the dispatch is required.
+# Schedule is best-effort. The monthly ui-ux-pro-max automation may dispatch
+# this workflow when the Hong Kong month has no successful run yet.
 on:
   schedule:
-    # 09:15 HKT on the 1st of each month ≈ 01:15 UTC.
-    # 15 minutes after ui-ux-pro-max so the two jobs do not push main together.
+    # 09:15 HKT on the 1st of each month ≈ 01:15 UTC. Late backup only.
+    # 15 minutes after ui-ux-pro-max so a delayed schedule still staggers.
     - cron: "15 1 1 * *"
   workflow_dispatch:
 
@@ -16,8 +18,9 @@ permissions:
   actions: write
 
 concurrency:
-  group: sync-apple-design-upstream
+  group: melessa-upstream-sync
   cancel-in-progress: false
+  queue: max
 
 jobs:
   sync:

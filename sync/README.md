@@ -17,16 +17,20 @@ Push 到 `main` 且變更 `02_Knowledge_Base/skills/**`、manifest 或 workflow 
 | 組件 | 職責 |
 | --- | --- |
 | [`sync-ui-ux-pro-max-upstream.sh`](sync-ui-ux-pro-max-upstream.sh) | 對比 SHA；落後則覆蓋 skill + 寫 stamp |
-| [`.github/workflows/sync-ui-ux-pro-max-upstream.yml`](../.github/workflows/sync-ui-ux-pro-max-upstream.yml) | 每月 1 號 ~09:00 HKT cron + 手動 `workflow_dispatch`；落後則 **commit + push Melessa `main`** |
-| [`cursor-automation-ui-ux-pro-max-monthly.md`](cursor-automation-ui-ux-pro-max-monthly.md) | Cursor Automation（**Cloud**）草稿：依賴 skill 審計、開 PR（如需）、Slack `#melessa-cursor` |
+| [`.github/workflows/sync-ui-ux-pro-max-upstream.yml`](../.github/workflows/sync-ui-ux-pro-max-upstream.yml) | 每月 1 號 ~09:00 HKT cron（後備，可能遲）+ 手動 `workflow_dispatch`；落後則 **commit + push Melessa `main`** |
+| [`cursor-automation-ui-ux-pro-max-monthly.md`](cursor-automation-ui-ux-pro-max-monthly.md) | Cursor Automation（**Cloud**）草稿：確保本月三條 upstream 有結果、等下游、依賴 skill 審計、開 PR（如需）、結果確定後 Slack `#melessa-cursor` |
 | [`notify-ui-ux-pro-max-slack.py`](notify-ui-ux-pro-max-slack.py) | 可選：GHA 用 Slack bot 發簡易通知 |
+
+GitHub schedule 可能遲好多個鐘，唔當作準時保證。每月要確定的結果，由最早的 Cursor Automation（1 號 10:00 HKT，「Monthly ui-ux-pro-max dependency audit」）負責：本月（香港時間）若某條 upstream 未有成功 run，就依序觸發 ui-ux-pro-max → apple-design → marketingskills。每條等到完成；若 status 係 synced，再等其後的 Sync UIUX-Skills。另外兩條 automation 只等自己的 upstream 同下游，唔觸發。Slack 在這兩個結果都知道之後先發，唔使卡早上 9 點。
 
 流程：
 
-1. GHA 跑 `sync-ui-ux-pro-max-upstream.sh`
-2. 已是最新 → 結束（可選 Slack `#melessa-cursor`「已是最新」）
-3. 有更新 → commit/push Melessa → workflow **顯式** `gh workflow run sync-uiux-skills.yml`（`GITHUB_TOKEN` push 唔會自動連鎖其他 workflow）
-4. Cursor Automation（同日稍晚）審計 `uiux-review`／`uiux-design-studio`／`figma-file-cleanup`／`ricky-design-guideline`；要改則開 **draft PR** 等 Melessa 確認，唔直接 push 依賴改動
+1. 最早的 Cursor Automation 查本月三條 upstream。已有成功 run 就唔再觸發；仍在跑就等；未有或上次失敗就 `workflow_dispatch`
+2. GHA 跑對應 sync 腳本
+3. 已是最新 → 結束（Automation 稍後報「已是最新」）
+4. 有更新 → commit/push Melessa → workflow **顯式** `gh workflow run sync-uiux-skills.yml`（`GITHUB_TOKEN` push 唔會自動連鎖其他 workflow）
+5. Automation 等到 upstream 同下游都有結論，再審計 `uiux-review`／`uiux-design-studio`／`figma-file-cleanup`／`ricky-design-guideline`；要改則開 **draft PR** 等 Melessa 確認，唔直接 push 依賴改動
+6. `#uiux-designer` 只在 upstream 已 sync 且下游成功時先發
 
 ### 本機提醒（通知文案固定）
 
@@ -62,8 +66,8 @@ bash sync/sync-ui-ux-pro-max-upstream.sh .
 | 組件 | 職責 |
 | --- | --- |
 | [`sync-apple-design-upstream.sh`](sync-apple-design-upstream.sh) | 對比 SHA；落後則覆蓋 skill、用 [`apple-design-description.txt`](apple-design-description.txt) 收窄 description、寫 stamp |
-| [`.github/workflows/sync-apple-design-upstream.yml`](../.github/workflows/sync-apple-design-upstream.yml) | 每月 1 號 ~09:15 HKT cron + 手動 `workflow_dispatch`；落後則 **commit + push Melessa `main`**，並顯式觸發 Sync UIUX-Skills |
-| [`cursor-automation-apple-design-monthly.md`](cursor-automation-apple-design-monthly.md) | Cursor Automation（**Cloud**）草稿：讀 sync 結果；Slack `#melessa-cursor`；有更新才 `#uiux-designer` |
+| [`.github/workflows/sync-apple-design-upstream.yml`](../.github/workflows/sync-apple-design-upstream.yml) | 每月 1 號 ~09:15 HKT cron（後備，可能遲）+ 手動 `workflow_dispatch`；落後則 **commit + push Melessa `main`**，並顯式觸發 Sync UIUX-Skills |
+| [`cursor-automation-apple-design-monthly.md`](cursor-automation-apple-design-monthly.md) | Cursor Automation（**Cloud**）草稿：等本月 upstream 同下游；結果確定後 Slack `#melessa-cursor`；下游成功且有更新才 `#uiux-designer`。本條唔觸發 |
 
 `apple-design` 在 manifest 內。App 設計或評審只有碰到 Apple 原生功能才讀它；description 在每次 sync 後收窄，避免「review my design」被自動載入。
 
@@ -79,8 +83,8 @@ bash sync/sync-apple-design-upstream.sh .
 | 組件 | 職責 |
 | --- | --- |
 | [`sync-marketingskills-upstream.sh`](sync-marketingskills-upstream.sh) | 對比 SHA；任一 stamp 落後或彼此不一致就覆蓋 12 個 skill 並寫 stamp |
-| [`.github/workflows/sync-marketingskills-upstream.yml`](../.github/workflows/sync-marketingskills-upstream.yml) | 每月 1 號 ~09:30 HKT cron + 手動 `workflow_dispatch`；落後則 **commit + push Melessa `main`**，並顯式觸發 Sync UIUX-Skills |
-| [`cursor-automation-marketingskills-monthly.md`](cursor-automation-marketingskills-monthly.md) | Cursor Automation（**Cloud**）草稿：讀 sync 結果；對 `uiux-design-studio`／`uiux-review`；要改則開 draft PR；Slack `#melessa-cursor`；4 個正文有變才 `#uiux-designer` |
+| [`.github/workflows/sync-marketingskills-upstream.yml`](../.github/workflows/sync-marketingskills-upstream.yml) | 每月 1 號 ~09:30 HKT cron（後備，可能遲）+ 手動 `workflow_dispatch`；落後則 **commit + push Melessa `main`**，並顯式觸發 Sync UIUX-Skills |
+| [`cursor-automation-marketingskills-monthly.md`](cursor-automation-marketingskills-monthly.md) | Cursor Automation（**Cloud**）草稿：等本月 upstream 同下游；對 `uiux-design-studio`／`uiux-review`；要改則開 draft PR；結果確定後 Slack `#melessa-cursor`；4 個正文有變且下游成功才 `#uiux-designer`。本條唔觸發 |
 
 覆蓋範圍：`product-marketing`、`cro`、`copywriting`、`copy-editing`、`offers`、`emails`、`sms`、`ads`、`ad-creative`、`seo-audit`、`social`、`influencer-marketing`。上游若刪走其中一個 `SKILL.md`，腳本失敗並保留本機檔。
 
